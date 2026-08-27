@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Therapist Login — Still Water{% endblock %}
+{% block body_class %}bg-welcome{% endblock %}
+{% block content %}
+<section class="hero-card narrow">
+  <p class="eyebrow">Therapist access</p>
+  <h1>Review check-ins</h1>
+  <p class="lede">Sign in to see session summaries submitted by your clients.</p>
+
+  {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+
+  <form class="identify-form" action="{{ url_for('admin_login') }}" method="POST">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required autofocus>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit" class="btn-primary">Sign in</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Calm Zone — Still Water{% endblock %}
+{% block body_class %}bg-calm{% endblock %}
+{% block content %}
+<section class="calm-intro">
+  <p class="eyebrow">Calm Zone</p>
+  <h1>No goals here. Just a few minutes to settle.</h1>
+</section>
+
+<section class="calm-grid">
+  <div class="calm-panel" id="breathing-panel">
+    <h2>Breathing space</h2>
+    <p class="panel-note">Follow the circle. In as it grows, out as it fades.</p>
+    <div class="breathing-stage">
+      <div class="breathing-orb" id="breathing-orb"></div>
+      <p class="breathing-cue" id="breathing-cue">Ready when you are</p>
+    </div>
+    <button class="btn-secondary" id="breathing-toggle">Begin breathing</button>
+  </div>
+
+  <div class="calm-panel" id="bubble-panel">
+    <h2>Bubble drift</h2>
+    <p class="panel-note">Pop what floats by. There's no score — just the popping.</p>
+    <div class="bubble-stage" id="bubble-stage"></div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/games.js') }}"></script>
+{% endblock %}

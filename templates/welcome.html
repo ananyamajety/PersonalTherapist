@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Still Water — a quiet place to check in{% endblock %}
+{% block body_class %}bg-welcome{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <p class="eyebrow">A gentle check-in</p>
+  <h1>Take a moment<br>for yourself.</h1>
+  <p class="lede">
+    Five short questions, asked one at a time, in no hurry at all.
+    Answer honestly — this space isn't keeping score.
+  </p>
+
+  <form class="identify-form" action="{{ url_for('start') }}" method="POST">
+    <label for="display_name">What should we call you?</label>
+    <input type="text" id="display_name" name="display_name" placeholder="Your first name" required autofocus>
+    <button type="submit" class="btn-primary">Begin</button>
+  </form>
+
+  <p class="fine-print">
+    Your name only identifies your own check-ins on this device — no password needed.
+  </p>
+</section>
+{% endblock %}

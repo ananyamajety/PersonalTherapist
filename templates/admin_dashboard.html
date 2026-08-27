@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sessions — Still Water{% endblock %}
+{% block content %}
+<section class="admin-header">
+  <p class="eyebrow">Therapist dashboard</p>
+  <h1>{{ sessions|length }} check-in{{ 's' if sessions|length != 1 else '' }} recorded</h1>
+</section>
+
+<section class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Started</th>
+        <th>Status</th>
+        <th>Result</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sessions %}
+      <tr>
+        <td>{{ s.display_name }}</td>
+        <td>{{ s.started_at[:16].replace('T', ' ') }}</td>
+        <td>
+          {% if s.completed_at %}<span class="pill pill-done">Complete</span>
+          {% else %}<span class="pill pill-pending">In progress</span>{% endif %}
+        </td>
+        <td>
+          {% if s.verdict %}<span class="pill pill-{{ s.verdict|lower }}">{{ s.verdict }}</span>
+          {% else %}—{% endif %}
+        </td>
+        <td><a class="table-link" href="{{ url_for('admin_session_detail', session_id=s.session_id) }}">View transcript</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="empty-note">No check-ins yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Still Water{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div class="breath-field" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="{{ url_for('welcome') }}">Still Water</a>
+  <nav class="site-nav">
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('calm') }}">Calm Zone</a>
+      <a href="{{ url_for('logout') }}">Sign out</a>
+    {% elif session.get('is_admin') %}
+      <a href="{{ url_for('admin_dashboard') }}">Sessions</a>
+      <a href="{{ url_for('admin_logout') }}">Sign out</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="page">
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

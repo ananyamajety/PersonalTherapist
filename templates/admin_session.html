@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ record.display_name }}'s check-in — Still Water{% endblock %}
+{% block content %}
+<section class="admin-header">
+  <a class="back-link" href="{{ url_for('admin_dashboard') }}">&larr; All sessions</a>
+  <p class="eyebrow">Transcript</p>
+  <h1>{{ record.display_name }}</h1>
+  <p class="lede">Started {{ record.started_at[:16].replace('T', ' ') }}
+    {% if record.completed_at %} &middot; completed {{ record.completed_at[:16].replace('T', ' ') }}{% endif %}
+  </p>
+  {% if record.verdict %}
+    <span class="pill pill-{{ record.verdict|lower }}">{{ record.verdict }}</span>
+    <p class="lede">{{ record.supportive_message }}</p>
+  {% endif %}
+</section>
+
+<section class="transcript">
+  {% for turn in record.turns %}
+  <div class="transcript-turn">
+    <p class="transcript-q">{{ turn.question }}</p>
+    <p class="transcript-a">{{ turn.answer }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
